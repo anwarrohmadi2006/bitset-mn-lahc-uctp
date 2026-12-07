@@ -1,0 +1,68 @@
+# Bitset-MN-LAHC: A Client-Side Modular CSP Solver for Ergonomics-Aware Dynamic University Course Timetabling
+
+**Anwar Rohmadi**, **Muhammad Thoriq Yusron Muttaqiin**, **Muhammad Rasyid Arrafi**, **Naufal Ajwa Nurfarros**, **Ravelino Bagas Pratama**  
+*Data Science Study Program, Faculty of Science and Technology, Universitas Islam Negeri Raden Mas Said, Sukoharjo, Central Java, Indonesia*
+
+Live anonymized browser workbench: [https://fst-csp-demo.pages.dev](https://fst-csp-demo.pages.dev)
+
+---
+
+## Overview
+
+This repository contains the official client-side TypeScript solver (`Bitset-MN-LAHC`), anonymized institutional dataset (280 weekly sessions, 36 atomic classes, 45 anonymized lecturers, 25 rooms), five standard ITC-2007 CB-CTT benchmark files, exact HiGHS 1.16.0 MILP models, Google OR-Tools CP-SAT 9.15 models, and raw JSON experimental outputs supporting our JUTI manuscript:
+
+> **Bitset-MN-LAHC: A Client-Side Modular CSP Solver for Ergonomics-Aware Dynamic University Course Timetabling** (2026)
+
+![Client-side Bitset-MN-LAHC Architecture](assets/fig1_architecture.png)
+
+---
+
+## Four Experimental Tracks
+
+1. **Experiment 1: Scalability Analysis of Classical CSP Solvers (`benchmarks/exp1_classical_csp_scaling.py`, `results/pilar1_classical_csp_scaling.json`)**
+   - Scales textbook `Basic BT`, `BT+MRV+LCV`, and `BT+MAC/AC-3` from a 6-course reference prototype to institutional sub-instances (`N = 10, 20, 30, 50, 100, 280`, 15 s limit).
+   - Shows that `BT+MRV+LCV` and `BT+MAC` time out (`> 15 s`) starting at `N = 50` (`37,731` AC-3 revisions at `N = 280` with only `15/280` placed).
+2. **Experiment 2: Incremental Component Ablation Study (`V0` to `V6`, `benchmarks/exp4_one_by_one_ablation.mjs`, `results/pilar4_one_by_one_ablation.json`, `results/paketA_ablation_30seeds.json`)**
+   - 200,000-query feasibility parity test (`175,940` identical hits): 160-bit SWAR bitset runs at `2.01M checks/s` (`99.5 ms`) versus `0.77M checks/s` (`260.5 ms`) for linear scanning (`2.62x` speedup).
+   - Incremental build-up across 30 paired seeds raises feasibility-gated quality `H_gated` from `68.1` (`V0: DSATUR`) and `68.5` (`V1: Linear-Scan LAHC`) to `76.9` (`V2: Bitset SA 2N`), `77.2` (`V3: Bitset SA 4N`), `86.5` (`V4: Bitset MN-LAHC 6N`, `+9.32`, `p_holm = 2.51e-15`), `86.3` (`V5: +Equity Weight`, `LecIso = 18.3`), and **`89.3 +/- 1.8`** (`V6: Objective-Aligned Bitset-MN-LAHC`, `H_bal,0.6 = 78.1`, `10.56 s`).
+3. **Experiment 3: Exact Solver Benchmarks and Online Minimal-Perturbation Repair (`benchmarks/exp2_cpsat_industry_baseline.py`, `benchmarks/exp2b_cpsat_warm_and_dynamic.py`, `results/pilar2_cpsat_fst_results.json`, `results/milp_fair_a2_results.json`)**
+   - Offline (280 sessions): native 8-thread Google OR-Tools CP-SAT 9.15 returns `UNKNOWN` at `10.6 s` and `60 s` and reaches `H_gated = 55.4` (`H_bal,0.6 = 27.2`, `98.6%` gap) at `180 s`; HiGHS 1.16.0 MILP (`600 s`) reaches `67.7` (`H_bal,0.6 = 50.9`, `30.8%` gap).
+   - Online dynamic repair (`N = 300` edits): Depth-2 Ejection resolves `168/180` (`93.3%`) conflicts in `10.67 ms` (`1.63 +/- 0.66` moves; `177/180 = 98.3%` with Bounded Warm-Start). On 40 conflict edits under a 2 s cap, OR-Tools CP-SAT MPP spends `524.2 ms` on model construction alone and returns `0/40` feasible incumbents (`2,658 ms` mean).
+4. **Experiment 4: External Validation on ITC-2007 CB-CTT (`benchmarks/exp3_itc2007_benchmark.py`, `data/itc2007/`, `results/pilar3_itc2007_results.json`)**
+   - Five standard University of Udine instances (`comp01`, `comp02`, `comp04`, `comp05`, `comp08`): under a 10 s cap on 283 to 324 lecture instances (`comp02`, `comp04`, `comp08`), 8-thread CP-SAT returns `UNKNOWN`, whereas `Bitset-MN-LAHC` produces hard-feasible schedules (`823`, `426`, `551`). Under a 60 s server budget, 8-thread CP-SAT dominates discrete-period soft-cost optimality (proving `OPTIMAL = BKS = 5` on `comp01`).
+
+![Experiment 1 and Experiment 3](assets/fig_csp_scaling_and_cpsat.png)
+
+![Experiment 2 and Online Repair Latency](assets/fig_ablation_ladder.png)
+
+---
+
+## Repository Structure
+
+| Path | Description |
+|---|---|
+| `solver/` | Zero-dependency TypeScript source (`bitmask-index.ts`, `alns-lahc-solver.ts`, `humane-evaluator.ts`) and prebuilt bundle (`solver/dist/csp-engine.js`) |
+| `data/` | Anonymized 280-session institutional dataset (`fst-20261-anonymized.json`, `DATA_DICTIONARY.md`) and five ITC-2007 CB-CTT `.ctt` benchmarks |
+| `benchmarks/` | Python and Node.js scripts for Experiments 1 to 4, exact HiGHS capacity bounds, and 350-dpi figure generation (`render_juti_figures.py`) |
+| `results/` | Raw JSON experimental outputs for all four experiments |
+| `assets/` | Publication figures (300 to 350 dpi) |
+
+---
+
+## Reproducing Experiments
+
+Prerequisites: Node.js `>= 20` and Python `>= 3.10` (`pip install ortools highspy numpy scipy matplotlib`).
+
+```bash
+python benchmarks/exp1_classical_csp_scaling.py
+python benchmarks/exp2_cpsat_industry_baseline.py
+python benchmarks/exp2b_cpsat_warm_and_dynamic.py
+python benchmarks/exp3_itc2007_benchmark.py
+node benchmarks/exp4_one_by_one_ablation.mjs
+```
+
+---
+
+## License
+
+Code (`solver/`, `benchmarks/`) is licensed under the [MIT License](LICENSE). Anonymized datasets, results, and figures (`data/`, `results/`, `assets/`) are licensed under **CC-BY-4.0**.

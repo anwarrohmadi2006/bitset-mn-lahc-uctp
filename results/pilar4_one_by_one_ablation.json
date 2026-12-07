@@ -1,0 +1,116 @@
+{
+  "bitsetVsLinear": {
+    "nQueries": 200000,
+    "bitsetMs": 99.54,
+    "linearScanMs": 260.51,
+    "bitsetChecksPerSec": 2009293,
+    "linearChecksPerSec": 767711,
+    "speedupFactor": 2.62,
+    "bitHits": 175940,
+    "linHits": 175940,
+    "parityMatch": true
+  },
+  "lahc2Op": {
+    "summary": {
+      "n": 10,
+      "mean_gatedHumaneScore": 68.51,
+      "sd_gatedHumaneScore": 3.29,
+      "mean_balancedScore06": 42.53,
+      "mean_lecturerIsolatedDays": 43.3,
+      "mean_iters": 903,
+      "mean_totalMs": 2090.55
+    },
+    "runs": [
+      {
+        "seed": 11,
+        "iters": 897,
+        "totalMs": 2061.18,
+        "gatedHumaneScore": 66.4,
+        "balancedScore03": 55.3,
+        "balancedScore06": 44.2,
+        "lecturerIsolatedDays": 37
+      },
+      {
+        "seed": 22,
+        "iters": 902,
+        "totalMs": 2107.58,
+        "gatedHumaneScore": 65.7,
+        "balancedScore03": 51.6,
+        "balancedScore06": 37.5,
+        "lecturerIsolatedDays": 47
+      },
+      {
+        "seed": 27,
+        "iters": 750,
+        "totalMs": 2132.29,
+        "gatedHumaneScore": 68.4,
+        "balancedScore03": 53.7,
+        "balancedScore06": 39,
+        "lecturerIsolatedDays": 49
+      },
+      {
+        "seed": 33,
+        "iters": 838,
+        "totalMs": 2114.53,
+        "gatedHumaneScore": 67.6,
+        "balancedScore03": 56.8,
+        "balancedScore06": 46,
+        "lecturerIsolatedDays": 36
+      },
+      {
+        "seed": 42,
+        "iters": 962,
+        "totalMs": 2133.26,
+        "gatedHumaneScore": 70,
+        "balancedScore03": 54.7,
+        "balancedScore06": 39.4,
+        "lecturerIsolatedDays": 51
+      },
+      {
+        "seed": 55,
+        "iters": 966,
+        "totalMs": 2114.34,
+        "gatedHumaneScore": 69.7,
+        "balancedScore03": 55.6,
+        "balancedScore06": 41.5,
+        "lecturerIsolatedDays": 47
+      },
+      {
+        "seed": 66,
+        "iters": 672,
+        "totalMs": 2075.05,
+        "gatedHumaneScore": 73.1,
+        "balancedScore03": 61.7,
+        "balancedScore06": 50.3,
+        "lecturerIsolatedDays": 38
+      },
+      {
+        "seed": 77,
+        "iters": 945,
+        "totalMs": 2062.38,
+        "gatedHumaneScore": 73.1,
+        "balancedScore03": 59.9,
+        "balancedScore06": 46.7,
+        "lecturerIsolatedDays": 44
+      },
+      {
+        "seed": 88,
+        "iters": 922,
+        "totalMs": 2072.23,
+        "gatedHumaneScore": 68.8,
+        "balancedScore03": 57.7,
+        "balancedScore06": 46.6,
+        "lecturerIsolatedDays": 37
+      },
+      {
+        "seed": 99,
+        "iters": 1180,
+        "totalMs": 2032.62,
+        "gatedHumaneScore": 62.3,
+        "balancedScore03": 48.2,
+        "balancedScore06": 34.1,
+        "lecturerIsolatedDays": 47
+      }
+    ]
+  }
+}

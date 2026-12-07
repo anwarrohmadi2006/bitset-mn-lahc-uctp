@@ -1,0 +1,279 @@
+{
+  "mini6": [
+    {
+      "mode": "BT_Basic",
+      "solved": true,
+      "timedOut": false,
+      "nodes": 62,
+      "backtracks": 20,
+      "ac3Revisions": 0,
+      "elapsedMs": 0.159,
+      "avgDomainSize": 4.7,
+      "constraintEdges": 15
+    },
+    {
+      "mode": "BT_MRV_LCV",
+      "solved": true,
+      "timedOut": false,
+      "nodes": 6,
+      "backtracks": 0,
+      "ac3Revisions": 0,
+      "elapsedMs": 0.173,
+      "avgDomainSize": 4.7,
+      "constraintEdges": 15
+    },
+    {
+      "mode": "BT_MAC",
+      "solved": true,
+      "timedOut": false,
+      "nodes": 6,
+      "backtracks": 0,
+      "ac3Revisions": 48,
+      "elapsedMs": 0.418,
+      "avgDomainSize": 4.7,
+      "constraintEdges": 15
+    }
+  ],
+  "fstScaling": [
+    {
+      "nSessions": 10,
+      "avgDomain": 33.5,
+      "edges": 18,
+      "runs": [
+        {
+          "mode": "BT_Basic",
+          "solved": true,
+          "timedOut": false,
+          "nodes": 44,
+          "backtracks": 0,
+          "ac3Revisions": 0,
+          "elapsedMs": 0.103,
+          "avgDomainSize": 33.5,
+          "constraintEdges": 18
+        },
+        {
+          "mode": "BT_MRV_LCV",
+          "solved": true,
+          "timedOut": false,
+          "nodes": 10,
+          "backtracks": 0,
+          "ac3Revisions": 0,
+          "elapsedMs": 4.014,
+          "avgDomainSize": 33.5,
+          "constraintEdges": 18
+        },
+        {
+          "mode": "BT_MAC",
+          "solved": true,
+          "timedOut": false,
+          "nodes": 10,
+          "backtracks": 0,
+          "ac3Revisions": 51,
+          "elapsedMs": 5.644,
+          "avgDomainSize": 33.5,
+          "constraintEdges": 18
+        }
+      ]
+    },
+    {
+      "nSessions": 20,
+      "avgDomain": 202.8,
+      "edges": 92,
+      "runs": [
+        {
+          "mode": "BT_Basic",
+          "solved": true,
+          "timedOut": false,
+          "nodes": 914,
+          "backtracks": 0,
+          "ac3Revisions": 0,
+          "elapsedMs": 1.532,
+          "avgDomainSize": 202.8,
+          "constraintEdges": 92
+        },
+        {
+          "mode": "BT_MRV_LCV",
+          "solved": true,
+          "timedOut": false,
+          "nodes": 20,
+          "backtracks": 0,
+          "ac3Revisions": 0,
+          "elapsedMs": 1169.012,
+          "avgDomainSize": 202.8,
+          "constraintEdges": 92
+        },
+        {
+          "mode": "BT_MAC",
+          "solved": true,
+          "timedOut": false,
+          "nodes": 20,
+          "backtracks": 0,
+          "ac3Revisions": 637,
+          "elapsedMs": 1375.237,
+          "avgDomainSize": 202.8,
+          "constraintEdges": 92
+        }
+      ]
+    },
+    {
+      "nSessions": 30,
+      "avgDomain": 259.2,
+      "edges": 263,
+      "runs": [
+        {
+          "mode": "BT_Basic",
+          "solved": true,
+          "timedOut": false,
+          "nodes": 1620,
+          "backtracks": 0,
+          "ac3Revisions": 0,
+          "elapsedMs": 3.4,
+          "avgDomainSize": 259.2,
+          "constraintEdges": 263
+        },
+        {
+          "mode": "BT_MRV_LCV",
+          "solved": true,
+          "timedOut": false,
+          "nodes": 30,
+          "backtracks": 0,
+          "ac3Revisions": 0,
+          "elapsedMs": 5221.459,
+          "avgDomainSize": 259.2,
+          "constraintEdges": 263
+        },
+        {
+          "mode": "BT_MAC",
+          "solved": true,
+          "timedOut": false,
+          "nodes": 30,
+          "backtracks": 0,
+          "ac3Revisions": 3085,
+          "elapsedMs": 5628.131,
+          "avgDomainSize": 259.2,
+          "constraintEdges": 263
+        }
+      ]
+    },
+    {
+      "nSessions": 50,
+      "avgDomain": 304.3,
+      "edges": 932,
+      "runs": [
+        {
+          "mode": "BT_Basic",
+          "solved": true,
+          "timedOut": false,
+          "nodes": 3749,
+          "backtracks": 0,
+          "ac3Revisions": 0,
+          "elapsedMs": 12.443,
+          "avgDomainSize": 304.3,
+          "constraintEdges": 932
+        },
+        {
+          "mode": "BT_MRV_LCV",
+          "solved": false,
+          "timedOut": true,
+          "nodes": 35,
+          "backtracks": 35,
+          "ac3Revisions": 0,
+          "elapsedMs": 15001.761,
+          "avgDomainSize": 304.3,
+          "constraintEdges": 932
+        },
+        {
+          "mode": "BT_MAC",
+          "solved": false,
+          "timedOut": true,
+          "nodes": 24,
+          "backtracks": 24,
+          "ac3Revisions": 15485,
+          "elapsedMs": 15001.943,
+          "avgDomainSize": 304.3,
+          "constraintEdges": 932
+        }
+      ]
+    },
+    {
+      "nSessions": 100,
+      "avgDomain": 310.0,
+      "edges": 3191,
+      "runs": [
+        {
+          "mode": "BT_Basic",
+          "solved": true,
+          "timedOut": false,
+          "nodes": 7488,
+          "backtracks": 0,
+          "ac3Revisions": 0,
+          "elapsedMs": 50.747,
+          "avgDomainSize": 310.0,
+          "constraintEdges": 3191
+        },
+        {
+          "mode": "BT_MRV_LCV",
+          "solved": false,
+          "timedOut": true,
+          "nodes": 32,
+          "backtracks": 32,
+          "ac3Revisions": 0,
+          "elapsedMs": 15007.208,
+          "avgDomainSize": 310.0,
+          "constraintEdges": 3191
+        },
+        {
+          "mode": "BT_MAC",
+          "solved": false,
+          "timedOut": true,
+          "nodes": 26,
+          "backtracks": 26,
+          "ac3Revisions": 28622,
+          "elapsedMs": 15007.888,
+          "avgDomainSize": 310.0,
+          "constraintEdges": 3191
+        }
+      ]
+    },
+    {
+      "nSessions": 280,
+      "avgDomain": 315.6,
+      "edges": 27727,
+      "runs": [
+        {
+          "mode": "BT_Basic",
+          "solved": true,
+          "timedOut": false,
+          "nodes": 37253,
+          "backtracks": 0,
+          "ac3Revisions": 0,
+          "elapsedMs": 805.459,
+          "avgDomainSize": 315.6,
+          "constraintEdges": 27727
+        },
+        {
+          "mode": "BT_MRV_LCV",
+          "solved": false,
+          "timedOut": true,
+          "nodes": 53,
+          "backtracks": 53,
+          "ac3Revisions": 0,
+          "elapsedMs": 15013.715,
+          "avgDomainSize": 315.6,
+          "constraintEdges": 27727
+        },
+        {
+          "mode": "BT_MAC",
+          "solved": false,
+          "timedOut": true,
+          "nodes": 15,
+          "backtracks": 15,
+          "ac3Revisions": 37731,
+          "elapsedMs": 15011.965,
+          "avgDomainSize": 315.6,
+          "constraintEdges": 27727
+        }
+      ]
+    }
+  ]
+}

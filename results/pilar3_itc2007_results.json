@@ -1,0 +1,385 @@
+{
+  "instances": [
+    {
+      "id": "comp01",
+      "name": "Fis0506-1",
+      "courses": 30,
+      "lectures": 160,
+      "rooms": 6,
+      "bks": 5,
+      "cpsat10s": {
+        "timeLimitSec": 10.0,
+        "status": "FEASIBLE",
+        "buildMs": 218.4,
+        "solveMs": 10112.2,
+        "objective": 15,
+        "bestBound": 2,
+        "eval": {
+          "hardViolations": 0,
+          "feasible": true,
+          "roomCapacity": 4,
+          "minWorkingDays": 0,
+          "curriculumCompactness": 2,
+          "roomStability": 9,
+          "totalSoft": 15
+        }
+      },
+      "cpsat60s": {
+        "timeLimitSec": 60.0,
+        "status": "OPTIMAL",
+        "buildMs": 193.2,
+        "solveMs": 43487.5,
+        "objective": 5,
+        "bestBound": 5,
+        "eval": {
+          "hardViolations": 0,
+          "feasible": true,
+          "roomCapacity": 4,
+          "minWorkingDays": 0,
+          "curriculumCompactness": 0,
+          "roomStability": 1,
+          "totalSoft": 5
+        }
+      },
+      "mnLahc10s": {
+        "best": 47,
+        "mean": 48.67,
+        "runs": [
+          {
+            "seed": 11,
+            "iters": 456257,
+            "elapsedMs": 10001.2,
+            "eval": {
+              "hardViolations": 0,
+              "feasible": true,
+              "roomCapacity": 6,
+              "minWorkingDays": 0,
+              "curriculumCompactness": 10,
+              "roomStability": 31,
+              "totalSoft": 47
+            }
+          },
+          {
+            "seed": 22,
+            "iters": 504039,
+            "elapsedMs": 10000.8,
+            "eval": {
+              "hardViolations": 0,
+              "feasible": true,
+              "roomCapacity": 6,
+              "minWorkingDays": 0,
+              "curriculumCompactness": 12,
+              "roomStability": 33,
+              "totalSoft": 51
+            }
+          },
+          {
+            "seed": 42,
+            "iters": 550774,
+            "elapsedMs": 10000.8,
+            "eval": {
+              "hardViolations": 0,
+              "feasible": true,
+              "roomCapacity": 6,
+              "minWorkingDays": 0,
+              "curriculumCompactness": 10,
+              "roomStability": 32,
+              "totalSoft": 48
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp02",
+      "name": "Ing0203-2",
+      "courses": 82,
+      "lectures": 283,
+      "rooms": 16,
+      "bks": 24,
+      "cpsat10s": {
+        "timeLimitSec": 10.0,
+        "status": "UNKNOWN",
+        "buildMs": 1117.6,
+        "solveMs": 10237.4,
+        "objective": null,
+        "bestBound": null,
+        "eval": null
+      },
+      "cpsat60s": {
+        "timeLimitSec": 60.0,
+        "status": "FEASIBLE",
+        "buildMs": 1108.7,
+        "solveMs": 60845.3,
+        "objective": 394,
+        "bestBound": 0,
+        "eval": {
+          "hardViolations": 0,
+          "feasible": true,
+          "roomCapacity": 0,
+          "minWorkingDays": 150,
+          "curriculumCompactness": 220,
+          "roomStability": 24,
+          "totalSoft": 394
+        }
+      },
+      "mnLahc10s": {
+        "best": 823,
+        "mean": 823.0,
+        "runs": [
+          {
+            "feasible": false,
+            "elapsedMs": 929.9,
+            "totalSoft": null
+          },
+          {
+            "seed": 22,
+            "iters": 90057,
+            "elapsedMs": 10008.2,
+            "eval": {
+              "hardViolations": 0,
+              "feasible": true,
+              "roomCapacity": 150,
+              "minWorkingDays": 115,
+              "curriculumCompactness": 410,
+              "roomStability": 148,
+              "totalSoft": 823
+            }
+          },
+          {
+            "feasible": false,
+            "elapsedMs": 1057.6,
+            "totalSoft": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp04",
+      "name": "Ing0405-3",
+      "courses": 79,
+      "lectures": 286,
+      "rooms": 18,
+      "bks": 35,
+      "cpsat10s": {
+        "timeLimitSec": 10.0,
+        "status": "UNKNOWN",
+        "buildMs": 2751.6,
+        "solveMs": 8673.9,
+        "objective": null,
+        "bestBound": null,
+        "eval": null
+      },
+      "cpsat60s": {
+        "timeLimitSec": 60.0,
+        "status": "FEASIBLE",
+        "buildMs": 2337.9,
+        "solveMs": 60361.2,
+        "objective": 358,
+        "bestBound": 0,
+        "eval": {
+          "hardViolations": 0,
+          "feasible": true,
+          "roomCapacity": 80,
+          "minWorkingDays": 100,
+          "curriculumCompactness": 134,
+          "roomStability": 44,
+          "totalSoft": 358
+        }
+      },
+      "mnLahc10s": {
+        "best": 426,
+        "mean": 468.33,
+        "runs": [
+          {
+            "seed": 11,
+            "iters": 99376,
+            "elapsedMs": 10002.3,
+            "eval": {
+              "hardViolations": 0,
+              "feasible": true,
+              "roomCapacity": 43,
+              "minWorkingDays": 75,
+              "curriculumCompactness": 264,
+              "roomStability": 159,
+              "totalSoft": 541
+            }
+          },
+          {
+            "seed": 22,
+            "iters": 133914,
+            "elapsedMs": 10001.7,
+            "eval": {
+              "hardViolations": 0,
+              "feasible": true,
+              "roomCapacity": 17,
+              "minWorkingDays": 35,
+              "curriculumCompactness": 244,
+              "roomStability": 142,
+              "totalSoft": 438
+            }
+          },
+          {
+            "seed": 42,
+            "iters": 141708,
+            "elapsedMs": 10001.5,
+            "eval": {
+              "hardViolations": 0,
+              "feasible": true,
+              "roomCapacity": 21,
+              "minWorkingDays": 35,
+              "curriculumCompactness": 228,
+              "roomStability": 142,
+              "totalSoft": 426
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp05",
+      "name": "Let0405-1",
+      "courses": 54,
+      "lectures": 152,
+      "rooms": 9,
+      "bks": 284,
+      "cpsat10s": {
+        "timeLimitSec": 10.0,
+        "status": "FEASIBLE",
+        "buildMs": 1040.7,
+        "solveMs": 10111.4,
+        "objective": 4156,
+        "bestBound": 0,
+        "eval": {
+          "hardViolations": 0,
+          "feasible": true,
+          "roomCapacity": 3064,
+          "minWorkingDays": 200,
+          "curriculumCompactness": 832,
+          "roomStability": 49,
+          "totalSoft": 4145
+        }
+      },
+      "cpsat60s": {
+        "timeLimitSec": 60.0,
+        "status": "FEASIBLE",
+        "buildMs": 930.7,
+        "solveMs": 60254.7,
+        "objective": 1054,
+        "bestBound": 10,
+        "eval": {
+          "hardViolations": 0,
+          "feasible": true,
+          "roomCapacity": 205,
+          "minWorkingDays": 150,
+          "curriculumCompactness": 692,
+          "roomStability": 7,
+          "totalSoft": 1054
+        }
+      },
+      "mnLahc10s": {
+        "best": null,
+        "mean": null,
+        "runs": [
+          {
+            "feasible": false,
+            "elapsedMs": 82.1,
+            "totalSoft": null
+          },
+          {
+            "feasible": false,
+            "elapsedMs": 77.5,
+            "totalSoft": null
+          },
+          {
+            "feasible": false,
+            "elapsedMs": 77.9,
+            "totalSoft": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp08",
+      "name": "Ing0607-3",
+      "courses": 86,
+      "lectures": 324,
+      "rooms": 18,
+      "bks": 37,
+      "cpsat10s": {
+        "timeLimitSec": 10.0,
+        "status": "UNKNOWN",
+        "buildMs": 1110.1,
+        "solveMs": 10331.0,
+        "objective": null,
+        "bestBound": null,
+        "eval": null
+      },
+      "cpsat60s": {
+        "timeLimitSec": 60.0,
+        "status": "FEASIBLE",
+        "buildMs": 1484.7,
+        "solveMs": 60510.1,
+        "objective": 170,
+        "bestBound": 0,
+        "eval": {
+          "hardViolations": 0,
+          "feasible": true,
+          "roomCapacity": 0,
+          "minWorkingDays": 55,
+          "curriculumCompactness": 94,
+          "roomStability": 21,
+          "totalSoft": 170
+        }
+      },
+      "mnLahc10s": {
+        "best": 551,
+        "mean": 564.67,
+        "runs": [
+          {
+            "seed": 11,
+            "iters": 124763,
+            "elapsedMs": 10004.0,
+            "eval": {
+              "hardViolations": 0,
+              "feasible": true,
+              "roomCapacity": 24,
+              "minWorkingDays": 60,
+              "curriculumCompactness": 320,
+              "roomStability": 172,
+              "totalSoft": 576
+            }
+          },
+          {
+            "seed": 22,
+            "iters": 137315,
+            "elapsedMs": 10002.0,
+            "eval": {
+              "hardViolations": 0,
+              "feasible": true,
+              "roomCapacity": 33,
+              "minWorkingDays": 50,
+              "curriculumCompactness": 304,
+              "roomStability": 164,
+              "totalSoft": 551
+            }
+          },
+          {
+            "seed": 42,
+            "iters": 134412,
+            "elapsedMs": 10002.9,
+            "eval": {
+              "hardViolations": 0,
+              "feasible": true,
+              "roomCapacity": 34,
+              "minWorkingDays": 85,
+              "curriculumCompactness": 280,
+              "roomStability": 168,
+              "totalSoft": 567
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
