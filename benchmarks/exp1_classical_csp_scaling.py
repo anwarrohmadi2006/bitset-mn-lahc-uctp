@@ -7,7 +7,7 @@ Kelompok 3 directly to scaled real institutional FST sub-instances
   - Soft-ergonomics optimization (Branch-and-Bound over classical CSP) showing why
     exact classical CSP search explodes on multi-objective university timetabling.
 
-Output: experiment_v3_juti/results/pilar1_classical_csp_scaling.json
+Output: results/pilar1_classical_csp_scaling.json
 """
 from __future__ import annotations
 
@@ -17,9 +17,9 @@ import time
 from collections import deque
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-FST_DATA = ROOT / "experiment_v2" / "data" / "fst-20261-anonymized.json"
-OUT_JSON = ROOT / "experiment_v3_juti" / "results" / "pilar1_classical_csp_scaling.json"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+FST_DATA = REPO_ROOT / "data" / "fst-20261-anonymized.json"
+OUT_JSON = REPO_ROOT / "results" / "pilar1_classical_csp_scaling.json"
 
 DAYS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"]
 PASCA_DAYS = {0, 1, 2}

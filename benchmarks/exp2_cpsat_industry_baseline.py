@@ -15,7 +15,7 @@ Pilar 2 (JUTI SINTA 3 Industry Baseline): Google OR-Tools CP-SAT 9.15 on Full 28
           (first 60 conflict edits, 2.0 s per-edit budget, 8 threads) to measure true
           model-build + solve latency (ms), feasibility %, and minimum possible moves.
 
-Output: experiment_v3_juti/results/pilar2_cpsat_fst_results.json
+Output: results/pilar2_cpsat_fst_results.json
 """
 from __future__ import annotations
 
@@ -28,10 +28,10 @@ from pathlib import Path
 
 from ortools.sat.python import cp_model
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-FST_DATA = ROOT / "experiment_v2" / "data" / "fst-20261-anonymized.json"
-DYN_JSON = ROOT / "experiment_v2" / "results" / "paketA_dynamic_300.json"
-OUT_JSON = ROOT / "experiment_v3_juti" / "results" / "pilar2_cpsat_fst_results.json"
+ROOT = Path(__file__).resolve().parent.parent
+FST_DATA = ROOT / "data" / "fst-20261-anonymized.json"
+DYN_JSON = ROOT / "results" / "paketA_dynamic_300.json"
+OUT_JSON = ROOT / "results" / "pilar2_cpsat_fst_results.json"
 
 DAYS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"]
 DAY_TO_IDX = {d: i for i, d in enumerate(DAYS)}
@@ -109,7 +109,7 @@ def is_pasca(name: str) -> bool:
 def audit_via_node(assigned_sessions: list[dict]) -> dict:
     script = r"""
 const fs = require('fs');
-const C = require('./app/js/csp-engine.js');
+const C = require('./solver/dist/csp-engine.js');
 const sessions = JSON.parse(fs.readFileSync(0, 'utf8'));
 const pol = { ...C.DEFAULT_POLICY, allowDryLabOverflow: true, protectFridayPrayer: true, hardFridayPrayer: true };
 const a = C.auditSchedule(sessions, pol);
@@ -512,8 +512,8 @@ def run_dynamic_cpsat_suite(sessions, rooms):
     # Generate the exact same Stage-4 Equity base schedule (seed 42) + 60 conflict edits via Node
     script = r"""
 const fs = require('fs');
-const C = require('./app/js/csp-engine.js');
-const ds = JSON.parse(fs.readFileSync('./experiment_v2/data/fst-20261-anonymized.json', 'utf8'));
+const C = require('./solver/dist/csp-engine.js');
+const ds = JSON.parse(fs.readFileSync('./data/fst-20261-anonymized.json', 'utf8'));
 const pol = { ...C.DEFAULT_POLICY, allowDryLabOverflow: true, protectFridayPrayer: true, hardFridayPrayer: true };
 const ha42 = C.constructiveReset(ds.sessions, ds.rooms, pol, { seed: 42, timeBudgetMs: 3500 });
 let denseBase = ha42;

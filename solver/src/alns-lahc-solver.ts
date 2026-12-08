@@ -3,7 +3,7 @@
  * + Simulated Annealing Reheat + Kempe-Chain Ejection Solver (Strict TypeScript)
  *
  * Engineered specifically for Humane Academic Timetabling:
- *   - O(1) 96-bit BitmaskIndex for ultra-fast neighborhood evaluation
+ *   - O(1) 160-bit SWAR BitmaskIndex for ultra-fast neighborhood evaluation
  *   - Strict Contiguous 3-4 Day Blocks (Sen-Sel-Rab, Sel-Rab-Kam, Rab-Kam-Jum, Sen-Kam, Sel-Jum)
  *   - Humane Start Time >= 08:40 (eliminates 07:00 fatigue; 100% >=08:40 with idle dry-lab sharing,
  *     or exact mathematical minimum ~17 overflow slots at 07:50 under strict 47 room-days)

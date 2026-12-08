@@ -6,7 +6,7 @@
  *      AND Neighborhood Design (LAHC 2-Op -> MN-LAHC 6-Op, identical LAHC & budget, n=30 seeds)
  *      using the exact same FST 280-session instance, hard Friday prayer gate, and F_soft objective.
  *
- * Output: experiment_v3_juti/results/pilar4_one_by_one_ablation.json
+ * Output: results/pilar4_one_by_one_ablation.json
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,10 +15,10 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..', '..');
-const CSPEngine = require(path.join(ROOT, 'app', 'js', 'csp-engine.js'));
-const DATA_PATH = path.join(ROOT, 'experiment_v2', 'data', 'fst-20261-anonymized.json');
-const OUT_PATH = path.join(ROOT, 'experiment_v3_juti', 'results', 'pilar4_one_by_one_ablation.json');
+const ROOT = path.resolve(__dirname, '..');
+const CSPEngine = require(path.join(ROOT, 'solver', 'dist', 'csp-engine.js'));
+const DATA_PATH = path.join(ROOT, 'data', 'fst-20261-anonymized.json');
+const OUT_PATH = path.join(ROOT, 'results', 'pilar4_one_by_one_ablation.json');
 
 const { sessions: baseSessions, rooms } = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
 const policy = {

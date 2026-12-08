@@ -1,0 +1,69 @@
+{
+  "testbed": {
+    "cpu": "AMD Ryzen 5 7430U with Radeon Graphics",
+    "logicalCores": 12,
+    "ramGB": 15.4,
+    "os": "Windows_NT 10.0.26300 (x64)",
+    "nodeVersion": "v22.14.0"
+  },
+  "dynamicChecks": {
+    "mcnemar_b4_c9_p": 0.2668,
+    "parsedConflictRows": 0,
+    "combFeasFromRows": 0,
+    "weightedCombinedLatencyMs": 18.75,
+    "weightedCombinedMoves": 2.34,
+    "fallbackCombinedLatencyMs": 18.75,
+    "fallbackCombinedMoves": 2.34
+  },
+  "modeABenchmark": {
+    "nSeeds": 5,
+    "feasibleCount": 5,
+    "meanGated": 88.5,
+    "sdGated": 0.98,
+    "meanBal06": 82.14,
+    "meanLecIso": 10.6,
+    "meanElapsedSec": 2.09,
+    "runs": [
+      {
+        "seed": 11,
+        "hardFeasible": true,
+        "gatedHumaneScore": 87.9,
+        "balancedScore06": 78.9,
+        "lecturerIsolatedDays": 15,
+        "elapsedSec": 3.99
+      },
+      {
+        "seed": 22,
+        "hardFeasible": true,
+        "gatedHumaneScore": 88.4,
+        "balancedScore06": 83.6,
+        "lecturerIsolatedDays": 8,
+        "elapsedSec": 1.8
+      },
+      {
+        "seed": 42,
+        "hardFeasible": true,
+        "gatedHumaneScore": 88.2,
+        "balancedScore06": 80.4,
+        "lecturerIsolatedDays": 13,
+        "elapsedSec": 1.63
+      },
+      {
+        "seed": 55,
+        "hardFeasible": true,
+        "gatedHumaneScore": 90.2,
+        "balancedScore06": 85.4,
+        "lecturerIsolatedDays": 8,
+        "elapsedSec": 1.49
+      },
+      {
+        "seed": 77,
+        "hardFeasible": true,
+        "gatedHumaneScore": 87.8,
+        "balancedScore06": 82.4,
+        "lecturerIsolatedDays": 9,
+        "elapsedSec": 1.54
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 """
 Pilar 2B: Fair Warm-Start DSATUR OR-Tools CP-SAT (10.6 s & 60 s, 8 threads)
         + CP-SAT Minimal-Perturbation Dynamic Repair vs Depth-2 Ejection (40 real conflict edits)
-Merges with already-verified Cold CP-SAT results -> experiment_v3_juti/results/pilar2_cpsat_fst_results.json
+Merges with verified Cold CP-SAT results -> results/pilar2_cpsat_fst_results.json
 """
 from __future__ import annotations
 
@@ -20,8 +20,8 @@ from exp2_cpsat_industry_baseline import (
 def get_dsatur_seed42():
     script = r"""
 const fs = require('fs');
-const C = require('./app/js/csp-engine.js');
-const ds = JSON.parse(fs.readFileSync('./experiment_v2/data/fst-20261-anonymized.json', 'utf8'));
+const C = require('./solver/dist/csp-engine.js');
+const ds = JSON.parse(fs.readFileSync('./data/fst-20261-anonymized.json', 'utf8'));
 const pol = { ...C.DEFAULT_POLICY, allowDryLabOverflow: true, protectFridayPrayer: true, hardFridayPrayer: true };
 const res = C.constructiveReset(ds.sessions, ds.rooms, pol, { seed: 42, skipStage2: true });
 console.log(JSON.stringify({ sessions: res.sessions, latencyMs: res.latencyMs, audit: res.audit }));
@@ -77,8 +77,8 @@ def run_warm_cpsat(sessions, rooms):
 def run_dynamic_cpsat(sessions, rooms):
     script = r"""
 const fs = require('fs');
-const C = require('./app/js/csp-engine.js');
-const ds = JSON.parse(fs.readFileSync('./experiment_v2/data/fst-20261-anonymized.json', 'utf8'));
+const C = require('./solver/dist/csp-engine.js');
+const ds = JSON.parse(fs.readFileSync('./data/fst-20261-anonymized.json', 'utf8'));
 const pol = { ...C.DEFAULT_POLICY, allowDryLabOverflow: true, protectFridayPrayer: true, hardFridayPrayer: true };
 const ha42 = C.constructiveReset(ds.sessions, ds.rooms, pol, { seed: 42, timeBudgetMs: 3500 });
 let denseBase = ha42;

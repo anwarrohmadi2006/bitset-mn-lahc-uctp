@@ -6,7 +6,9 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 import numpy as np
 
-os.makedirs('paper_juti/figures', exist_ok=True)
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSETS_DIR = os.path.join(REPO_ROOT, 'assets')
+os.makedirs(ASSETS_DIR, exist_ok=True)
 
 plt.rcParams.update({
     'font.family': 'DejaVu Sans',
@@ -121,14 +123,14 @@ def render_fig1():
     ax.annotate('', xy=(9.48, 1.46), xytext=(9.48, 1.86), arrowprops=akw)
 
     plt.tight_layout(pad=0.2)
-    plt.savefig('paper_juti/figures/fig1_architecture.png', dpi=350, bbox_inches='tight')
+    plt.savefig(os.path.join(ASSETS_DIR, 'fig1_architecture.png'), dpi=350, bbox_inches='tight')
     plt.close(fig)
 
 # ==============================================================================
 # 2. fig_csp_scaling_and_cpsat.png (Experiment 1 & Experiment 3 — NO Stage-4!)
 # ==============================================================================
 def render_fig2():
-    p1 = json.load(open('experiment_v3_juti/results/pilar1_classical_csp_scaling.json', encoding='utf-8'))
+    p1 = json.load(open(os.path.join(REPO_ROOT, 'results', 'pilar1_classical_csp_scaling.json'), encoding='utf-8'))
 
     ns = ['N=6', 'N=10', 'N=20', 'N=30', 'N=50', 'N=100', 'N=280']
     bt_ms, mrv_ms, mac_ms = [], [], []
@@ -203,7 +205,7 @@ def render_fig2():
     ax2.legend(loc='upper left', frameon=False, fontsize=8.0)
 
     plt.tight_layout(w_pad=2.2)
-    plt.savefig('paper_juti/figures/fig_csp_scaling_and_cpsat.png', dpi=350, bbox_inches='tight')
+    plt.savefig(os.path.join(ASSETS_DIR, 'fig_csp_scaling_and_cpsat.png'), dpi=350, bbox_inches='tight')
     plt.close(fig)
 
 # ==============================================================================
@@ -270,7 +272,7 @@ def render_fig3():
     ax2.spines['right'].set_visible(False)
 
     plt.tight_layout(w_pad=2.2)
-    plt.savefig('paper_juti/figures/fig_ablation_ladder.png', dpi=350, bbox_inches='tight')
+    plt.savefig(os.path.join(ASSETS_DIR, 'fig_ablation_ladder.png'), dpi=350, bbox_inches='tight')
     plt.close(fig)
 
 if __name__ == '__main__':

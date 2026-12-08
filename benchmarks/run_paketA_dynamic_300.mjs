@@ -2,7 +2,7 @@
  * Paket A — A6: Scaled Audited Dynamic Repair Benchmark (N = 300 Edits, 180 Conflict-Only,
  * Wilson 95% CI, Explicit Edit Generation Protocol, Static Full Re-solve n = 60, 10x5 Chains).
  *
- * Output: experiment_v2/results/paketA_dynamic_300.json
+ * Output: results/paketA_dynamic_300.json
  */
 import fs from 'node:fs';
 import path from 'node:path';

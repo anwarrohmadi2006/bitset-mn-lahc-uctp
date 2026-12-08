@@ -10,7 +10,7 @@ Exact official ITC-2007 formulation:
   Soft: RoomCapacity (w=1 per excess student) + MinWorkingDays (w=5 per missing day)
         + CurriculumCompactness (w=2 per isolated lecture) + RoomStability (w=1 per extra room).
 
-Output: experiment_v3_juti/results/pilar3_itc2007_results.json
+Output: results/pilar3_itc2007_results.json
 """
 from __future__ import annotations
 
@@ -23,9 +23,9 @@ from pathlib import Path
 
 from ortools.sat.python import cp_model
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-ITC_DIR = ROOT / "experiment_v3_juti" / "data" / "itc2007"
-OUT_JSON = ROOT / "experiment_v3_juti" / "results" / "pilar3_itc2007_results.json"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+ITC_DIR = REPO_ROOT / "data" / "itc2007"
+OUT_JSON = REPO_ROOT / "results" / "pilar3_itc2007_results.json"
 
 # Official published BKS (Bonutti et al., Ann. Oper. Res. 2012; Ceschia et al., EJOR 2023)
 BKS = {
