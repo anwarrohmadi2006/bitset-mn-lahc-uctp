@@ -29,11 +29,7 @@ DATA_PATH = BASE / "data" / "fst-20261-anonymized.json"
 RES_DIR = BASE / "results"
 OUT_MERGED = RES_DIR / "milp_fair_a2_results.json"
 
-ENGINE_CANDIDATES = [
-    BASE / "solver" / "dist" / "csp-engine.js",
-    BASE.parent / "app" / "js" / "csp-engine.js",
-]
-ENGINE_PATH = next((p for p in ENGINE_CANDIDATES if p.exists()), ENGINE_CANDIDATES[0])
+ENGINE_PATH = BASE / "solver" / "dist" / "csp-engine.js"
 
 DAYS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"]
 DAY_TO_IDX = {d: i for i, d in enumerate(DAYS)}
