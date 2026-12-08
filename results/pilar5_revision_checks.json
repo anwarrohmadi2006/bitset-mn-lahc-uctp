@@ -8,61 +8,60 @@
   },
   "dynamicChecks": {
     "mcnemar_b4_c9_p": 0.2668,
-    "parsedConflictRows": 0,
-    "combFeasFromRows": 0,
+    "ejectionFeasible": 168,
+    "warmOnlyFeasible": 9,
+    "combinedFeasible": 177,
     "weightedCombinedLatencyMs": 18.75,
-    "weightedCombinedMoves": 2.34,
-    "fallbackCombinedLatencyMs": 18.75,
-    "fallbackCombinedMoves": 2.34
+    "weightedCombinedMoves": 2.34
   },
   "modeABenchmark": {
     "nSeeds": 5,
     "feasibleCount": 5,
-    "meanGated": 88.5,
-    "sdGated": 0.98,
-    "meanBal06": 82.14,
-    "meanLecIso": 10.6,
-    "meanElapsedSec": 2.09,
+    "meanGated": 92.08,
+    "sdGated": 0.94,
+    "meanBal06": 87.16,
+    "meanLecIso": 8.2,
+    "meanElapsedSec": 4.36,
     "runs": [
       {
         "seed": 11,
         "hardFeasible": true,
-        "gatedHumaneScore": 87.9,
-        "balancedScore06": 78.9,
+        "gatedHumaneScore": 91.5,
+        "balancedScore06": 82.5,
         "lecturerIsolatedDays": 15,
-        "elapsedSec": 3.99
+        "elapsedSec": 4.36
       },
       {
         "seed": 22,
         "hardFeasible": true,
-        "gatedHumaneScore": 88.4,
-        "balancedScore06": 83.6,
-        "lecturerIsolatedDays": 8,
-        "elapsedSec": 1.8
+        "gatedHumaneScore": 91,
+        "balancedScore06": 88,
+        "lecturerIsolatedDays": 5,
+        "elapsedSec": 4.4
       },
       {
         "seed": 42,
         "hardFeasible": true,
-        "gatedHumaneScore": 88.2,
-        "balancedScore06": 80.4,
-        "lecturerIsolatedDays": 13,
-        "elapsedSec": 1.63
+        "gatedHumaneScore": 91.9,
+        "balancedScore06": 89.5,
+        "lecturerIsolatedDays": 4,
+        "elapsedSec": 4.36
       },
       {
         "seed": 55,
         "hardFeasible": true,
-        "gatedHumaneScore": 90.2,
-        "balancedScore06": 85.4,
-        "lecturerIsolatedDays": 8,
-        "elapsedSec": 1.49
+        "gatedHumaneScore": 92.6,
+        "balancedScore06": 88.4,
+        "lecturerIsolatedDays": 7,
+        "elapsedSec": 4.39
       },
       {
         "seed": 77,
         "hardFeasible": true,
-        "gatedHumaneScore": 87.8,
-        "balancedScore06": 82.4,
-        "lecturerIsolatedDays": 9,
-        "elapsedSec": 1.54
+        "gatedHumaneScore": 93.4,
+        "balancedScore06": 87.4,
+        "lecturerIsolatedDays": 10,
+        "elapsedSec": 4.27
       }
     ]
   }

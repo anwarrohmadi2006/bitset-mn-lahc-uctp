@@ -25,9 +25,9 @@ This repository contains the official client-side TypeScript solver (`Bitset-MN-
 2. **Experiment 2: Incremental Component Ablation Study (`V0` to `V6`, `benchmarks/exp4_one_by_one_ablation.mjs`, `results/pilar4_one_by_one_ablation.json`, `results/paketA_ablation_30seeds.json`)**
    - 200,000-query feasibility parity test (`175,940` identical hits): 160-bit SWAR bitset runs at `2.01M checks/s` (`99.5 ms`) versus `0.77M checks/s` (`260.5 ms`) for linear scanning (`2.62x` speedup).
    - Incremental build-up across 30 paired seeds raises feasibility-gated quality `H_gated` from `68.1` (`V0: DSATUR`) and `68.5` (`V1: Linear-Scan LAHC`) to `76.9` (`V2: Bitset SA 2N`), `77.2` (`V3: Bitset SA 4N`), `86.5` (`V4: Bitset MN-LAHC 6N`, `+9.32`, `p_holm = 2.51e-15`), `86.3` (`V5: +Equity Weight`, `LecIso = 18.3`), and **`89.3 +/- 1.8`** (`V6: Objective-Aligned Bitset-MN-LAHC`, `H_bal,0.6 = 78.1`, `10.56 s`).
-3. **Experiment 3: Exact Solver Benchmarks and Online Minimal-Perturbation Repair (`benchmarks/exp2_cpsat_industry_baseline.py`, `benchmarks/exp2b_cpsat_warm_and_dynamic.py`, `results/pilar2_cpsat_fst_results.json`, `results/milp_fair_a2_results.json`)**
-   - Offline (280 sessions): native 8-thread Google OR-Tools CP-SAT 9.15 returns `UNKNOWN` at `10.6 s` and `60 s` and reaches `H_gated = 55.4` (`H_bal,0.6 = 27.2`, `98.6%` gap) at `180 s`; HiGHS 1.16.0 MILP (`600 s`) reaches `67.7` (`H_bal,0.6 = 50.9`, `30.8%` gap).
-   - Online dynamic repair (`N = 300` edits): Depth-2 Ejection resolves `168/180` (`93.3%`) conflicts in `10.67 ms` (`1.63 +/- 0.66` moves; `177/180 = 98.3%` with Bounded Warm-Start). On 40 conflict edits under a 2 s cap, OR-Tools CP-SAT MPP spends `524.2 ms` on model construction alone and returns `0/40` feasible incumbents (`2,658 ms` mean).
+3. **Experiment 3: Exact Solver Benchmarks and Online Minimal-Perturbation Repair (`benchmarks/exp2_cpsat_industry_baseline.py`, `benchmarks/exp2b_cpsat_warm_and_dynamic.py`, `benchmarks/exp5_revision_checks.mjs`, `results/pilar2_cpsat_fst_results.json`, `results/milp_fair_a2_results.json`, `results/pilar5_revision_checks.json`)**
+   - Offline (280 sessions): native 8-thread Google OR-Tools CP-SAT 9.15 returns `UNKNOWN` at `10.6 s` and `60 s` and reaches `H_gated = 55.4` (`H_bal,0.6 = 27.2`, `98.6%` gap) at `180 s`; HiGHS 1.16.0 MILP (`600 s`) reaches `67.7` (`H_bal,0.6 = 50.9`, `30.8%` gap). Under active policy Mode A (`07:00-18:00`, 47 room-days, `n = 5` seeds), `Bitset-MN-LAHC` achieves 5/5 (100%) feasibility in `4.36 s` (`H_gated = 92.08 +/- 0.94`, `H_bal,0.6 = 87.16`, `LecIso = 8.2`).
+   - Online dynamic repair (`N = 300` edits): Depth-2 Ejection resolves `168/180` (`93.3%`, 95% Wilson CI `[88.7%, 96.1%]`) conflicts in `10.67 ms` (`1.63 +/- 0.66` moves; exact two-sided McNemar `p = 0.2668` vs. Bounded Warm-Start `173/180 = 96.1%`), while Combined fallback reaches `177/180` (`98.3%`) in `18.75 ms` (`2.34` weighted moves). On 40 conflict edits under a 2 s cap, OR-Tools CP-SAT MPP spends `524.2 ms` on model construction alone (~42x slower than depth-2 ejection's `12.4 ms`) and returns `0/40` feasible incumbents (`2,658 ms` mean, ~214x slower).
 4. **Experiment 4: External Validation on ITC-2007 CB-CTT (`benchmarks/exp3_itc2007_benchmark.py`, `data/itc2007/`, `results/pilar3_itc2007_results.json`)**
    - Five standard University of Udine instances (`comp01`, `comp02`, `comp04`, `comp05`, `comp08`): under a 10 s cap on 283 to 324 lecture instances (`comp02`, `comp04`, `comp08`), 8-thread CP-SAT returns `UNKNOWN`, whereas `Bitset-MN-LAHC` produces hard-feasible schedules (`823`, `426`, `551`). Under a 60 s server budget, 8-thread CP-SAT dominates discrete-period soft-cost optimality (proving `OPTIMAL = BKS = 5` on `comp01`).
 
@@ -54,11 +54,15 @@ This repository contains the official client-side TypeScript solver (`Bitset-MN-
 Prerequisites: Node.js `>= 20` and Python `>= 3.10` (`pip install ortools highspy numpy scipy matplotlib`).
 
 ```bash
+python benchmarks/verify_exact_milp_bounds.py
 python benchmarks/exp1_classical_csp_scaling.py
 python benchmarks/exp2_cpsat_industry_baseline.py
 python benchmarks/exp2b_cpsat_warm_and_dynamic.py
 python benchmarks/exp3_itc2007_benchmark.py
 node benchmarks/exp4_one_by_one_ablation.mjs
+node benchmarks/run_paketA_dynamic_300.mjs
+node benchmarks/exp5_revision_checks.mjs
+python benchmarks/render_juti_figures.py
 ```
 
 ---

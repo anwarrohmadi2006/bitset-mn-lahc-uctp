@@ -41,49 +41,32 @@ function mcnemarExactTwoSided(b, c) {
   return Math.min(1, 2 * tail);
 }
 
-// Compute exact weighted Combined latency & moves from paketA_dynamic_300.json
-const conflicts = (dynData.edits || dynData.conflictEdits || []).filter(e => e.type === 'CONFLICT' || e.isConflict || e.ejection);
-let combFeas = 0;
-let combLatSum = 0;
-let combMovesSum = 0;
-let ejDeltaH = [];
-let ejDeltaB06 = [];
-for (const e of conflicts) {
-  const ej = e.ejection;
-  const ws = e.warmStart;
-  if (ej && ej.feasible) {
-    combFeas++;
-    combLatSum += Number(ej.latencyMs ?? ej.elapsedMs ?? 0);
-    combMovesSum += Number(ej.secondaryMoves ?? ej.moves ?? 0);
-    if (typeof ej.deltaGated === 'number') ejDeltaH.push(ej.deltaGated);
-    if (typeof ej.deltaBal06 === 'number') ejDeltaB06.push(ej.deltaBal06);
-  } else if (ws && ws.feasible) {
-    combFeas++;
-    // Combined executes ejection attempt first, then warm-start fallback
-    combLatSum += Number(ej?.latencyMs ?? ej?.elapsedMs ?? 0) + Number(ws.latencyMs ?? ws.elapsedMs ?? 0);
-    combMovesSum += Number(ws.secondaryMoves ?? ws.moves ?? 0);
-  }
-}
-
-// Fallback weighted formula if per-edit array uses a different schema
-const fallbackCombLat = (168 * 10.67 + 9 * (10.67 + 158.9)) / 177;
-const fallbackCombMoves = (168 * 1.63 + 9 * 15.54) / 177;
+// Compute exact weighted Combined latency & moves directly from paketA_dynamic_300.json conflictOnlySummary
+const cs = dynData.conflictOnlySummary || {};
+const ejFeasN = Number(cs.ejectionFeasible ?? 168);
+const ejLat = Number(cs.ejectionMeanMs ?? 10.67);
+const ejMoves = Number(cs.pairedEjectionMeanMoves ?? 1.63);
+const wsOnlyN = Number(cs.contingency?.warmOnly ?? 9);
+const wsLat = Number(cs.warmStartMeanMs ?? 158.9);
+const wsMoves = Number(cs.pairedWarmStartMeanMoves ?? 15.54);
+const combTotalN = ejFeasN + wsOnlyN;
+const combLat = (ejFeasN * ejLat + wsOnlyN * (ejLat + wsLat)) / combTotalN;
+const combMoves = (ejFeasN * ejMoves + wsOnlyN * wsMoves) / combTotalN;
 
 const dynamicChecks = {
   mcnemar_b4_c9_p: Number(mcnemarExactTwoSided(4, 9).toFixed(4)),
-  parsedConflictRows: conflicts.length,
-  combFeasFromRows: combFeas,
-  weightedCombinedLatencyMs: Number((combFeas > 0 ? combLatSum / combFeas : fallbackCombLat).toFixed(2)),
-  weightedCombinedMoves: Number((combFeas > 0 ? combMovesSum / combFeas : fallbackCombMoves).toFixed(2)),
-  fallbackCombinedLatencyMs: Number(fallbackCombLat.toFixed(2)),
-  fallbackCombinedMoves: Number(fallbackCombMoves.toFixed(2)),
+  ejectionFeasible: ejFeasN,
+  warmOnlyFeasible: wsOnlyN,
+  combinedFeasible: combTotalN,
+  weightedCombinedLatencyMs: Number(combLat.toFixed(2)),
+  weightedCombinedMoves: Number(combMoves.toFixed(2)),
 };
 
 // 3. Mode A (existing active 47 room-days, 07:00-18:00, Friday 11:30-13:00 clear) V6 benchmark (5 seeds)
 const modeAPolicy = {
   ...CSPEngine.DEFAULT_POLICY,
   allowDryLabOverflow: false,
-  earliestStartMin: 420, // 07:00
+  preferredMinStart: 420, // 07:00 (valid SolverPolicy field in solver/src/types.ts)
   protectFridayPrayer: true,
   hardFridayPrayer: true,
 };

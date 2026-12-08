@@ -82,7 +82,7 @@ def render_fig1():
          fc='white', ec=BORDER_TEAL, lw=1.2, title_size=8.6, body_size=7.6)
     rbox(5.40, 1.62, 2.00, 1.02,
          "3. Objective Alignment",
-         "Obj_S4 Acceptance\nEquity Weight w_lec = 0.30\n160-Bit O(1) Clash Check",
+         "Obj_S4 Acceptance\nNormalized Equity = 0.30\n160-Bit O(1) Clash Check",
          fc='white', ec=BORDER_TEAL, lw=1.2, title_size=8.6, body_size=7.6)
 
     # Bottom row inside solver
@@ -171,9 +171,9 @@ def render_fig2():
         'CP-SAT\n10.6 s',
         'CP-SAT\n60 s',
         'CP-SAT\n180 s',
-        'HiGHS\nCold',
-        'HiGHS\nWarm',
-        'V3: Bitset\nSA (4N)',
+        'HiGHS\nCold 600s',
+        'HiGHS\nWarm 600s',
+        'V3: Bitset\nSA+Reheat',
         'V6: Bitset-\nMN-LAHC'
     ]
     h_gated = [0.0, 0.0, 55.4, 67.7, 67.0, 77.2, 89.3]
@@ -218,9 +218,9 @@ def render_fig3():
         'V0\nDSATUR',
         'V1\nLinear-Scan\nLAHC',
         'V2\nBitset SA\n(2 Neigh.)',
-        'V3\nBitset SA\n(4 Neigh.)',
+        'V3\nBitset SA\n+Reheat',
         'V4\nMN-LAHC\n(6 Neigh.)',
-        'V5\n+Equity\n(w=0.30)',
+        'V5\n+Equity\n(w_lec=300)',
         'V6\nBitset-\nMN-LAHC'
     ]
     hg = [68.1, 68.5, 76.9, 77.2, 86.5, 86.3, 89.3]

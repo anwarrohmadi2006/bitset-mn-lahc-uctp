@@ -13,7 +13,6 @@ const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ENGINE_CANDIDATES = [
   path.join(__dirname, '..', 'solver', 'dist', 'csp-engine.js'),
-  path.join(__dirname, '..', '..', 'app', 'js', 'csp-engine.js'),
 ];
 const ENGINE_PATH = ENGINE_CANDIDATES.find((p) => fs.existsSync(p));
 if (!ENGINE_PATH) throw new Error('Compiled csp-engine.js not found.');

@@ -204,7 +204,7 @@ def build_cpsat_model(
     #     - room_choice[(i, r)] bool (ExactlyOne)
     #     - If r is Pasca: sum(time_slot[i, d, st] for d in {3,4}) + room_choice[i, r] <= 1
     #     - Room overlap: NewOptionalIntervalVar per (i, r) with start = day_i*1440 + start_i, duration = dur_i, is_present = room_choice[i, r] -> AddNoOverlap(room_intervals[r])!
-    # WHOA! THAT IS TEXTBOOK PRINCIPAL-ENGINEER CP-SAT MODELING! Only ~13,000 booleans + 280 interval vars instead of 88,831!
+    # Exact disjunctive senior wet-lab assistant (Asprak) availability constraint Only ~13,000 booleans + 280 interval vars instead of 88,831!
 
     ts_vars: dict[tuple[int, int, int], cp_model.IntVar] = {}
     rm_vars: dict[tuple[int, str], cp_model.IntVar] = {}
@@ -539,16 +539,16 @@ let guard = 0;
 while (conflicts.length < 40 && guard < 20000) {
   guard++;
   const pick = unpinned[Math.floor(rng() * unpinned.length)];
-  const evals = C.evaluateCandidateSlots(baseSessions, ds.rooms, pick.s.id, pol);
-  const cands = evals.filter(e => e.status === 'AUTO_SWAP' || e.status === 'CONFLICT');
+  const ev = C.evaluateCandidateSlots(baseSessions, pick.s.id, ds.rooms, pol);
+  const cands = (ev.slots || []).filter(e => e.status === 'REPAIRABLE');
   if (!cands.length) continue;
   const chosen = cands[Math.floor(rng() * cands.length)];
   const t0 = performance.now();
-  const rep = C.planMinimalRepair(baseSessions, ds.rooms, pick.s.id, { day: chosen.day, start: chosen.start, room: chosen.room }, pol, pinnedIds);
+  const rep = C.planMinimalRepair(baseSessions, pick.s.id, chosen.day, chosen.start, chosen.room, ds.rooms, pol);
   const ejMs = performance.now() - t0;
   let ejFeas = false;
-  if (rep.feasible && rep.repairedSessions) {
-    const a = C.auditSchedule(rep.repairedSessions, pol);
+  if (rep.feasible && rep.sessions) {
+    const a = C.auditSchedule(rep.sessions, pol);
     ejFeas = a.hardConflictCount === 0 && a.pascaViolationCount === 0 && a.asprakDeadlockCount === 0 && (a.fridayPrayerViolationCount ?? 0) === 0;
   }
   conflicts.push({
