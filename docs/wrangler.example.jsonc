@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bitset-mn-lahc-api-template",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bitset-mn-lahc-db-template",
+      "database_id": "<YOUR_D1_DATABASE_ID>",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://bitset-mn-lahc-demo.pages.dev",
+    "APP_PUBLIC_URL": "https://bitset-mn-lahc-demo.pages.dev",
+    "SERVICE_NAME": "bitset-mn-lahc-api"
+  }
+}

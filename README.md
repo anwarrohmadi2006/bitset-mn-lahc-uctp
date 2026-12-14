@@ -3,7 +3,7 @@
 **Anwar Rohmadi**, **Muhammad Thoriq Yusron Muttaqiin**, **Muhammad Rasyid Arrafi**, **Naufal Ajwa Nurfarros**, **Ravelino Bagas Pratama**  
 *Data Science Study Program, Faculty of Science and Technology, Universitas Islam Negeri Raden Mas Said, Sukoharjo, Central Java, Indonesia*
 
-Live anonymized browser workbench: [https://fst-csp-demo.pages.dev](https://fst-csp-demo.pages.dev)
+Live anonymized JUTI browser workbench (isolated deployment): [https://bitset-mn-lahc-demo.pages.dev](https://bitset-mn-lahc-demo.pages.dev) (with dedicated Worker `bitset-mn-lahc-api` and D1 `bitset-mn-lahc-db`)
 
 ---
 
@@ -46,6 +46,8 @@ This repository contains the official client-side TypeScript solver (`Bitset-MN-
 | `benchmarks/` | Python and Node.js scripts for Experiments 1 to 4, exact HiGHS capacity bounds, and 350-dpi figure generation (`render_juti_figures.py`) |
 | `results/` | Raw JSON experimental outputs for all four experiments |
 | `assets/` | Publication figures (300 to 350 dpi) |
+| `worker/` | Sanitized Cloudflare Worker + D1 OCC SQL migrations (`0001_init_schedules.sql`, `0002_add_version_occ.sql`) isolated for `bitset-mn-lahc-demo.pages.dev` |
+| `docs/` | Cloudflare Pages + Worker + D1 deployment guide and `wrangler.example.jsonc` template (`<YOUR_D1_DATABASE_ID>` placeholder) |
 
 ---
 
