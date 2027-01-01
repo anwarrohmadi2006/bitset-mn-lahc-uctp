@@ -1,0 +1,671 @@
+{
+  "seeds": [
+    11,
+    22,
+    33,
+    42,
+    55,
+    66,
+    77,
+    88,
+    99,
+    101
+  ],
+  "timeLimitSec": 10.0,
+  "instances": {
+    "comp01": {
+      "summary": {
+        "bks": 5,
+        "feasibleCount": 10,
+        "totalSeeds": 10,
+        "best": 34,
+        "worst": 57,
+        "mean": 45.6,
+        "sd": 7.4,
+        "median": 46.0,
+        "q25": 41.0,
+        "q75": 50.8,
+        "gapBestVsBksAbs": 29,
+        "gapBestVsBksPct": 580.0
+      },
+      "runs": [
+        {
+          "seed": 11,
+          "iters": 585550,
+          "elapsedMs": 10001.0,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 7,
+            "minWorkingDays": 0,
+            "curriculumCompactness": 6,
+            "roomStability": 27,
+            "totalSoft": 40
+          }
+        },
+        {
+          "seed": 22,
+          "iters": 609642,
+          "elapsedMs": 10000.7,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 9,
+            "minWorkingDays": 0,
+            "curriculumCompactness": 2,
+            "roomStability": 33,
+            "totalSoft": 44
+          }
+        },
+        {
+          "seed": 33,
+          "iters": 509785,
+          "elapsedMs": 10000.9,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 7,
+            "minWorkingDays": 0,
+            "curriculumCompactness": 10,
+            "roomStability": 33,
+            "totalSoft": 50
+          }
+        },
+        {
+          "seed": 42,
+          "iters": 491300,
+          "elapsedMs": 10001.2,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 7,
+            "minWorkingDays": 0,
+            "curriculumCompactness": 20,
+            "roomStability": 30,
+            "totalSoft": 57
+          }
+        },
+        {
+          "seed": 55,
+          "iters": 478395,
+          "elapsedMs": 10000.9,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 6,
+            "minWorkingDays": 0,
+            "curriculumCompactness": 10,
+            "roomStability": 32,
+            "totalSoft": 48
+          }
+        },
+        {
+          "seed": 66,
+          "iters": 418096,
+          "elapsedMs": 10000.8,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 7,
+            "minWorkingDays": 0,
+            "curriculumCompactness": 10,
+            "roomStability": 34,
+            "totalSoft": 51
+          }
+        },
+        {
+          "seed": 77,
+          "iters": 641521,
+          "elapsedMs": 10000.7,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 5,
+            "minWorkingDays": 0,
+            "curriculumCompactness": 8,
+            "roomStability": 21,
+            "totalSoft": 34
+          }
+        },
+        {
+          "seed": 88,
+          "iters": 731034,
+          "elapsedMs": 10000.9,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 6,
+            "minWorkingDays": 0,
+            "curriculumCompactness": 8,
+            "roomStability": 22,
+            "totalSoft": 36
+          }
+        },
+        {
+          "seed": 99,
+          "iters": 538538,
+          "elapsedMs": 10001.0,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 6,
+            "minWorkingDays": 0,
+            "curriculumCompactness": 10,
+            "roomStability": 28,
+            "totalSoft": 44
+          }
+        },
+        {
+          "seed": 101,
+          "iters": 468763,
+          "elapsedMs": 10001.0,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 8,
+            "minWorkingDays": 0,
+            "curriculumCompactness": 10,
+            "roomStability": 34,
+            "totalSoft": 52
+          }
+        }
+      ]
+    },
+    "comp02": {
+      "summary": {
+        "bks": 24,
+        "feasibleCount": 1,
+        "totalSeeds": 10,
+        "best": 569,
+        "worst": 569,
+        "mean": 569.0,
+        "sd": 0.0,
+        "median": 569.0,
+        "q25": 569.0,
+        "q75": 569.0,
+        "gapBestVsBksAbs": 545,
+        "gapBestVsBksPct": 2270.8
+      },
+      "runs": [
+        {
+          "seed": 11,
+          "feasible": false,
+          "elapsedMs": 381.8,
+          "totalSoft": null
+        },
+        {
+          "seed": 22,
+          "iters": 217095,
+          "elapsedMs": 10001.8,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 30,
+            "minWorkingDays": 60,
+            "curriculumCompactness": 344,
+            "roomStability": 135,
+            "totalSoft": 569
+          }
+        },
+        {
+          "seed": 33,
+          "feasible": false,
+          "elapsedMs": 371.1,
+          "totalSoft": null
+        },
+        {
+          "seed": 42,
+          "feasible": false,
+          "elapsedMs": 400.6,
+          "totalSoft": null
+        },
+        {
+          "seed": 55,
+          "feasible": false,
+          "elapsedMs": 372.6,
+          "totalSoft": null
+        },
+        {
+          "seed": 66,
+          "feasible": false,
+          "elapsedMs": 410.6,
+          "totalSoft": null
+        },
+        {
+          "seed": 77,
+          "feasible": false,
+          "elapsedMs": 353.5,
+          "totalSoft": null
+        },
+        {
+          "seed": 88,
+          "feasible": false,
+          "elapsedMs": 375.4,
+          "totalSoft": null
+        },
+        {
+          "seed": 99,
+          "feasible": false,
+          "elapsedMs": 375.9,
+          "totalSoft": null
+        },
+        {
+          "seed": 101,
+          "feasible": false,
+          "elapsedMs": 392.1,
+          "totalSoft": null
+        }
+      ]
+    },
+    "comp04": {
+      "summary": {
+        "bks": 35,
+        "feasibleCount": 10,
+        "totalSeeds": 10,
+        "best": 382,
+        "worst": 495,
+        "mean": 452.1,
+        "sd": 34.9,
+        "median": 461.5,
+        "q25": 428.0,
+        "q75": 476.8,
+        "gapBestVsBksAbs": 347,
+        "gapBestVsBksPct": 991.4
+      },
+      "runs": [
+        {
+          "seed": 11,
+          "iters": 134425,
+          "elapsedMs": 10002.3,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 43,
+            "minWorkingDays": 55,
+            "curriculumCompactness": 222,
+            "roomStability": 150,
+            "totalSoft": 470
+          }
+        },
+        {
+          "seed": 22,
+          "iters": 147091,
+          "elapsedMs": 10001.1,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 10,
+            "minWorkingDays": 55,
+            "curriculumCompactness": 208,
+            "roomStability": 147,
+            "totalSoft": 420
+          }
+        },
+        {
+          "seed": 33,
+          "iters": 119851,
+          "elapsedMs": 10002.2,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 21,
+            "minWorkingDays": 55,
+            "curriculumCompactness": 218,
+            "roomStability": 158,
+            "totalSoft": 452
+          }
+        },
+        {
+          "seed": 42,
+          "iters": 118072,
+          "elapsedMs": 10002.2,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 27,
+            "minWorkingDays": 55,
+            "curriculumCompactness": 244,
+            "roomStability": 139,
+            "totalSoft": 465
+          }
+        },
+        {
+          "seed": 55,
+          "iters": 112276,
+          "elapsedMs": 10002.2,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 36,
+            "minWorkingDays": 70,
+            "curriculumCompactness": 224,
+            "roomStability": 151,
+            "totalSoft": 481
+          }
+        },
+        {
+          "seed": 66,
+          "iters": 102243,
+          "elapsedMs": 10002.0,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 24,
+            "minWorkingDays": 85,
+            "curriculumCompactness": 242,
+            "roomStability": 144,
+            "totalSoft": 495
+          }
+        },
+        {
+          "seed": 77,
+          "iters": 151252,
+          "elapsedMs": 10001.2,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 33,
+            "minWorkingDays": 50,
+            "curriculumCompactness": 192,
+            "roomStability": 144,
+            "totalSoft": 419
+          }
+        },
+        {
+          "seed": 88,
+          "iters": 167887,
+          "elapsedMs": 10002.2,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 12,
+            "minWorkingDays": 25,
+            "curriculumCompactness": 200,
+            "roomStability": 145,
+            "totalSoft": 382
+          }
+        },
+        {
+          "seed": 99,
+          "iters": 124370,
+          "elapsedMs": 10002.7,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 25,
+            "minWorkingDays": 40,
+            "curriculumCompactness": 238,
+            "roomStability": 155,
+            "totalSoft": 458
+          }
+        },
+        {
+          "seed": 101,
+          "iters": 113512,
+          "elapsedMs": 10002.6,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 25,
+            "minWorkingDays": 75,
+            "curriculumCompactness": 232,
+            "roomStability": 147,
+            "totalSoft": 479
+          }
+        }
+      ]
+    },
+    "comp05": {
+      "summary": {
+        "bks": 284,
+        "feasibleCount": 2,
+        "totalSeeds": 10,
+        "best": 1490,
+        "worst": 1544,
+        "mean": 1517.0,
+        "sd": 38.2,
+        "median": 1517.0,
+        "q25": 1503.5,
+        "q75": 1530.5,
+        "gapBestVsBksAbs": 1206,
+        "gapBestVsBksPct": 424.6
+      },
+      "runs": [
+        {
+          "seed": 11,
+          "feasible": false,
+          "elapsedMs": 86.3,
+          "totalSoft": null
+        },
+        {
+          "seed": 22,
+          "feasible": false,
+          "elapsedMs": 80.7,
+          "totalSoft": null
+        },
+        {
+          "seed": 33,
+          "iters": 101805,
+          "elapsedMs": 10002.2,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 553,
+            "minWorkingDays": 160,
+            "curriculumCompactness": 782,
+            "roomStability": 49,
+            "totalSoft": 1544
+          }
+        },
+        {
+          "seed": 42,
+          "feasible": false,
+          "elapsedMs": 78.7,
+          "totalSoft": null
+        },
+        {
+          "seed": 55,
+          "feasible": false,
+          "elapsedMs": 92.4,
+          "totalSoft": null
+        },
+        {
+          "seed": 66,
+          "feasible": false,
+          "elapsedMs": 93.8,
+          "totalSoft": null
+        },
+        {
+          "seed": 77,
+          "iters": 109805,
+          "elapsedMs": 10003.8,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 473,
+            "minWorkingDays": 145,
+            "curriculumCompactness": 820,
+            "roomStability": 52,
+            "totalSoft": 1490
+          }
+        },
+        {
+          "seed": 88,
+          "feasible": false,
+          "elapsedMs": 86.2,
+          "totalSoft": null
+        },
+        {
+          "seed": 99,
+          "feasible": false,
+          "elapsedMs": 81.1,
+          "totalSoft": null
+        },
+        {
+          "seed": 101,
+          "feasible": false,
+          "elapsedMs": 71.2,
+          "totalSoft": null
+        }
+      ]
+    },
+    "comp08": {
+      "summary": {
+        "bks": 37,
+        "feasibleCount": 10,
+        "totalSeeds": 10,
+        "best": 509,
+        "worst": 616,
+        "mean": 563.4,
+        "sd": 36.7,
+        "median": 558.5,
+        "q25": 545.8,
+        "q75": 592.2,
+        "gapBestVsBksAbs": 472,
+        "gapBestVsBksPct": 1275.7
+      },
+      "runs": [
+        {
+          "seed": 11,
+          "iters": 138673,
+          "elapsedMs": 10002.3,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 34,
+            "minWorkingDays": 90,
+            "curriculumCompactness": 250,
+            "roomStability": 177,
+            "totalSoft": 551
+          }
+        },
+        {
+          "seed": 22,
+          "iters": 144589,
+          "elapsedMs": 10002.2,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 40,
+            "minWorkingDays": 50,
+            "curriculumCompactness": 288,
+            "roomStability": 166,
+            "totalSoft": 544
+          }
+        },
+        {
+          "seed": 33,
+          "iters": 120355,
+          "elapsedMs": 10003.3,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 62,
+            "minWorkingDays": 65,
+            "curriculumCompactness": 262,
+            "roomStability": 174,
+            "totalSoft": 563
+          }
+        },
+        {
+          "seed": 42,
+          "iters": 116622,
+          "elapsedMs": 10002.8,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 55,
+            "minWorkingDays": 90,
+            "curriculumCompactness": 286,
+            "roomStability": 169,
+            "totalSoft": 600
+          }
+        },
+        {
+          "seed": 55,
+          "iters": 111984,
+          "elapsedMs": 10002.6,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 46,
+            "minWorkingDays": 85,
+            "curriculumCompactness": 300,
+            "roomStability": 185,
+            "totalSoft": 616
+          }
+        },
+        {
+          "seed": 66,
+          "iters": 100299,
+          "elapsedMs": 10003.1,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 57,
+            "minWorkingDays": 100,
+            "curriculumCompactness": 280,
+            "roomStability": 174,
+            "totalSoft": 611
+          }
+        },
+        {
+          "seed": 77,
+          "iters": 155689,
+          "elapsedMs": 10001.4,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 22,
+            "minWorkingDays": 55,
+            "curriculumCompactness": 272,
+            "roomStability": 168,
+            "totalSoft": 517
+          }
+        },
+        {
+          "seed": 88,
+          "iters": 172392,
+          "elapsedMs": 10002.2,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 22,
+            "minWorkingDays": 80,
+            "curriculumCompactness": 238,
+            "roomStability": 169,
+            "totalSoft": 509
+          }
+        },
+        {
+          "seed": 99,
+          "iters": 124248,
+          "elapsedMs": 10003.2,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 37,
+            "minWorkingDays": 85,
+            "curriculumCompactness": 270,
+            "roomStability": 177,
+            "totalSoft": 569
+          }
+        },
+        {
+          "seed": 101,
+          "iters": 116374,
+          "elapsedMs": 10003.0,
+          "eval": {
+            "hardViolations": 0,
+            "feasible": true,
+            "roomCapacity": 39,
+            "minWorkingDays": 60,
+            "curriculumCompactness": 284,
+            "roomStability": 171,
+            "totalSoft": 554
+          }
+        }
+      ]
+    }
+  }
+}

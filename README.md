@@ -1,6 +1,6 @@
-# Bitset-MN-LAHC: A Client-Side Modular CSP Solver for Ergonomics-Aware Dynamic University Course Timetabling
+# Bitset-MN-LAHC: a client-side modular CSP solver for ergonomics-aware dynamic university course timetabling
 
-**Anwar Rohmadi**, **Muhammad Thoriq Yusron Muttaqiin**, **Muhammad Rasyid Arrafi**, **Naufal Ajwa Nurfarros**, **Ravelino Bagas Pratama**  
+**Anwar Rohmadi**, **Muhammad Thoriq Yusron Muttaqiin**, **Muhammad Rasyid Arrafi**, **Naufal Ajwa Nurfarros**, **Ravelino Bagas Pratama**, **Wildan Nadiyah Ahsan**  
 *Data Science Study Program, Faculty of Science and Technology, Universitas Islam Negeri Raden Mas Said, Sukoharjo, Central Java, Indonesia*
 
 Live anonymized JUTI browser workbench (isolated deployment): [https://bitset-mn-lahc-demo.pages.dev](https://bitset-mn-lahc-demo.pages.dev) (with dedicated Worker `bitset-mn-lahc-api` and D1 `bitset-mn-lahc-db`)
@@ -11,7 +11,7 @@ Live anonymized JUTI browser workbench (isolated deployment): [https://bitset-mn
 
 This repository contains the official client-side TypeScript solver (`Bitset-MN-LAHC`), anonymized institutional dataset (280 weekly sessions, 36 atomic classes, 45 anonymized lecturers, 25 rooms), five standard ITC-2007 CB-CTT benchmark files, exact HiGHS 1.16.0 MILP models, Google OR-Tools CP-SAT 9.15 models, and raw JSON experimental outputs supporting our JUTI manuscript:
 
-> **Bitset-MN-LAHC: A Client-Side Modular CSP Solver for Ergonomics-Aware Dynamic University Course Timetabling** (2026)
+> **Bitset-MN-LAHC: a client-side modular CSP solver for ergonomics-aware dynamic university course timetabling** (JUTI Revision, 2027)
 
 ![Client-side Bitset-MN-LAHC Architecture](assets/fig1_architecture.png)
 
@@ -28,8 +28,17 @@ This repository contains the official client-side TypeScript solver (`Bitset-MN-
 3. **Experiment 3: Exact Solver Benchmarks and Online Minimal-Perturbation Repair (`benchmarks/exp2_cpsat_industry_baseline.py`, `benchmarks/exp2b_cpsat_warm_and_dynamic.py`, `benchmarks/exp5_revision_checks.mjs`, `results/pilar2_cpsat_fst_results.json`, `results/milp_fair_a2_results.json`, `results/pilar5_revision_checks.json`)**
    - Offline (280 sessions): native 8-thread Google OR-Tools CP-SAT 9.15 returns `UNKNOWN` at `10.6 s` and `60 s` and reaches `H_gated = 55.4` (`H_bal,0.6 = 27.2`, `98.6%` gap) at `180 s`; HiGHS 1.16.0 MILP (`600 s`) reaches `67.7` (`H_bal,0.6 = 50.9`, `30.8%` gap). Under active policy Mode A (`07:00-18:00`, 47 room-days, `n = 5` seeds), `Bitset-MN-LAHC` achieves 5/5 (100%) feasibility in `4.36 s` (`H_gated = 92.08 +/- 0.94`, `H_bal,0.6 = 87.16`, `LecIso = 8.2`).
    - Online dynamic repair (`N = 300` edits): Depth-2 Ejection resolves `168/180` (`93.3%`, 95% Wilson CI `[88.7%, 96.1%]`) conflicts in `10.67 ms` (`1.63 +/- 0.66` moves; exact two-sided McNemar `p = 0.2668` vs. Bounded Warm-Start `173/180 = 96.1%`), while Combined fallback reaches `177/180` (`98.3%`) in `18.75 ms` (`2.34` weighted moves). On 40 conflict edits under a 2 s cap, OR-Tools CP-SAT MPP spends `524.2 ms` on model construction alone (~42x slower than depth-2 ejection's `12.4 ms`) and returns `0/40` feasible incumbents (`2,658 ms` mean, ~214x slower).
-4. **Experiment 4: External Validation on ITC-2007 CB-CTT (`benchmarks/exp3_itc2007_benchmark.py`, `data/itc2007/`, `results/pilar3_itc2007_results.json`)**
-   - Five standard University of Udine instances (`comp01`, `comp02`, `comp04`, `comp05`, `comp08`): under a 10 s cap on 283 to 324 lecture instances (`comp02`, `comp04`, `comp08`), 8-thread CP-SAT returns `UNKNOWN`, whereas `Bitset-MN-LAHC` produces hard-feasible schedules (`823`, `426`, `551`). Under a 60 s server budget, 8-thread CP-SAT dominates discrete-period soft-cost optimality (proving `OPTIMAL = BKS = 5` on `comp01`).
+4. **Experiment 4: External Validation on ITC-2007 CB-CTT (`benchmarks/exp3_itc2007_benchmark.py`, `benchmarks/exp_rev_itc2007_10seeds.py`, `data/itc2007/`, `results/pilar3_itc2007_results.json`, `results/rev_itc2007_10seeds.json`)**
+   - Five standard University of Udine instances (`comp01`, `comp02`, `comp04`, `comp05`, `comp08`) evaluated across 10 independent seeds (10 s cap) against 8-thread CP-SAT (10 s and 60 s), best-known solutions (BKS), and published ITC-2007 metaheuristics. On offline competition benchmarks, the prototype remains far from published metaheuristic averages and BKS, framing Bitset-MN-LAHC specifically for interactive client-side dynamic repair rather than offline competition optimality.
+5. **Round 1 Revision Audits: Fair CP-SAT Reformulation, Statistical Suite & Weight Sensitivity (`benchmarks/exp_rev_cpsat_audit.py`, `benchmarks/exp_rev_stats_and_weight_sensitivity.py`, `benchmarks/exp_rev_internal_weight_sweep.mjs`, `benchmarks/render_revision_figures.py`, `results/rev_*.json`)**
+   - **Boolean-Clique CP-SAT Reformulation (Model B) & Fair Dual-Objective Comparison (`results/rev_cpsat_and_fair_obj.json`):** Reformulates CP-SAT using direct 5-minute discrete `AddAtMostOne` boolean cliques (eliminating integer `st_var` overhead), achieving feasibility in 1.32 s (`180 s` cap, 8 threads) and comparing Bitset-MN-LAHC (`n = 30` paired seeds), CP-SAT Model B, and HiGHS 1.16.0 (`600 s`) on both the exact shared linearized surrogate (`obj_terms`) and `H_gated`.
+   - **Statistical Significance & Weight Sensitivity (`results/rev_stats_and_weight_sens.json`, `results/rev_internal_weight_sweep.json`):** Friedman omnibus test, paired Wilcoxon signed-rank with Holm-Bonferroni correction, Hedges' *g*, 7 structured `H_gated` weight profiles + 1,000 random +/-30% perturbations (Spearman rank correlation), internal lecturer-equity sweep (`w_lec` in `{0, 95, 200, 300, 450, 600}`), and 15-seed active-policy Mode A audit.
+
+![Fair Dual-Objective CP-SAT Audit](assets/fig_cpsat_fair_compare.png)
+
+![Weight Sensitivity and Pareto Analysis](assets/fig_weight_sensitivity.png)
+
+![10-Seed ITC-2007 Comparison](assets/fig_itc2007_10seeds.png)
 
 ![Experiment 1 and Experiment 3](assets/fig_csp_scaling_and_cpsat.png)
 
@@ -65,6 +74,11 @@ node benchmarks/exp4_one_by_one_ablation.mjs
 node benchmarks/run_paketA_dynamic_300.mjs
 node benchmarks/exp5_revision_checks.mjs
 python benchmarks/render_juti_figures.py
+python benchmarks/exp_rev_cpsat_audit.py
+python benchmarks/exp_rev_stats_and_weight_sensitivity.py
+node benchmarks/exp_rev_internal_weight_sweep.mjs
+python benchmarks/exp_rev_itc2007_10seeds.py
+python benchmarks/render_revision_figures.py
 ```
 
 ---
